@@ -72,8 +72,10 @@ const register = async (req, res, next) => {
 
     try {
         const userData = {
-            ...req.body,
-            username: xss(req.body.username || '')
+            username: xss(req.body.username || ''),
+            email: req.body.email,
+            password: req.body.password
+            // No role here: public sign-up always creates a student. Admins assign other roles.
         };
 
         const user = await registerUser(userData);

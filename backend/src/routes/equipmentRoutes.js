@@ -135,7 +135,7 @@ router.get('/:id/condition-history', authenticateToken, authorizeRoles('admin', 
 
 router.get('/:id', equipmentController.getEquipmentDetails);
 
-router.put('/:id/status', authenticateToken, equipmentController.updateStatus);
+router.put('/:id/status', authenticateToken, authorizeRoles('admin', 'teacher'), equipmentController.updateStatus);
 
 // Added validation and error handling to PUT
 router.put('/:id',
