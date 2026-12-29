@@ -104,8 +104,8 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
         className={`
           absolute inset-0 opacity-20 transition-colors duration-500 ease-out
           ${isDark
-            ? 'bg-gradient-to-br from-[#1d1d1f] to-black'
-            : 'bg-gradient-to-br from-white to-[#f5f5f7]'}
+            ? 'bg-linear-to-br from-[#1d1d1f] to-black'
+            : 'bg-linear-to-br from-white to-[#f5f5f7]'}
         `}
         style={{ animation: `meshPulse 15s ease-in-out infinite` }}
       />

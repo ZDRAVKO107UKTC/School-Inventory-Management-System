@@ -3,9 +3,27 @@
  * Tailwind CSS configuration + theme-aware CSS variables
  */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 /* Design System Color Tokens */
 
@@ -124,7 +142,7 @@ p {
 
 /* Focus Ring Utility */
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-purple-500 dark:focus-visible:ring-purple-400;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-purple-500 dark:focus-visible:ring-purple-400;
 }
 
 /* Smooth Scale Animation */
@@ -143,11 +161,11 @@ p {
 
 /* Gradient Backgrounds */
 .gradient-primary {
-  @apply bg-gradient-to-br from-purple-500 via-blue-500 to-slate-900 dark:from-purple-600 dark:via-blue-600 dark:to-slate-950;
+  @apply bg-linear-to-br from-purple-500 via-blue-500 to-slate-900 dark:from-purple-600 dark:via-blue-600 dark:to-slate-950;
 }
 
 .gradient-secondary {
-  @apply bg-gradient-to-br from-white via-cyan-50 to-blue-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-950;
+  @apply bg-linear-to-br from-white via-cyan-50 to-blue-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-950;
 }
 
 /* Card Styles */
@@ -182,12 +200,12 @@ p {
 
 /* Button Utilities */
 .btn-base {
-  @apply inline-flex items-center justify-center font-semibold rounded-[10px] transition-all duration-120 ease-out focus-visible:outline-none focus-visible:ring-2;
+  @apply inline-flex items-center justify-center font-semibold rounded-[10px] transition-all duration-120 ease-out focus-visible:outline-hidden focus-visible:ring-2;
 }
 
 /* Input Utilities */
 .input-base {
-  @apply w-full px-4 py-3 rounded-[10px] font-medium border-2 transition-all duration-120 focus:outline-none;
+  @apply w-full px-4 py-3 rounded-[10px] font-medium border-2 transition-all duration-120 focus:outline-hidden;
 }
 
 /* Scrollbar Styling */

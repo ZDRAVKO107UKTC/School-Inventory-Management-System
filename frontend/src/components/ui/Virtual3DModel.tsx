@@ -45,7 +45,7 @@ export const Virtual3DModel: React.FC<Props> = ({
         <div className="relative w-full h-full flex items-center justify-center" style={{ transformStyle: 'preserve-3d' }}>
           {/* Monitor */}
           <div className="w-48 h-32 rounded-xl border-4 shadow-2xl relative flex items-center justify-center" style={{ backgroundColor: colors.secondary, borderColor: colors.primary, transformStyle: 'preserve-3d' }}>
-            <div className="absolute inset-2 rounded-lg bg-gradient-to-br from-indigo-500/10 via-slate-900 to-black overflow-hidden">
+            <div className="absolute inset-2 rounded-lg bg-linear-to-br from-indigo-500/10 via-slate-900 to-black overflow-hidden">
               <div className="w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(0,122,255,0.1),transparent)]" />
               <div className="absolute bottom-2 left-2 right-2 h-0.5 bg-indigo-500/20" />
             </div>
@@ -75,7 +75,7 @@ export const Virtual3DModel: React.FC<Props> = ({
             }}
           >
             <div className="absolute inset-2 bg-cyan-400/20 animate-pulse rounded-sm overflow-hidden">
-              <div className="w-full h-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20" />
+              <div className="w-full h-full bg-linear-to-br from-cyan-500/20 to-purple-500/20" />
             </div>
             <div className="absolute inset-0 rounded-md" style={{ backgroundColor: colors.primary, transform: 'translateZ(-1px)' }} />
           </motion.div>
@@ -102,7 +102,7 @@ export const Virtual3DModel: React.FC<Props> = ({
         <div className="relative w-full h-full flex items-center justify-center" style={{ transformStyle: 'preserve-3d' }}>
           <div className="w-32 h-44 rounded-2xl border-[3px] shadow-2xl relative" style={{ backgroundColor: colors.primary, borderColor: colors.secondary, transformStyle: 'preserve-3d' }}>
             <div className="absolute inset-1 rounded-xl bg-black overflow-hidden">
-               <div className="w-full h-full bg-gradient-to-tr from-blue-600/20 via-transparent to-purple-600/20 animate-pulse" />
+               <div className="w-full h-full bg-linear-to-tr from-blue-600/20 via-transparent to-purple-600/20 animate-pulse" />
                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border border-white/10" />
             </div>
             {/* Camera */}
@@ -129,7 +129,7 @@ export const Virtual3DModel: React.FC<Props> = ({
           <div className="relative w-full h-full flex items-center justify-center" style={{ transformStyle: 'preserve-3d' }}>
             <div className="w-32 h-20 rounded-lg shadow-2xl relative" style={{ backgroundColor: colors.primary, transformStyle: 'preserve-3d' }}>
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full border-4 shadow-inner" style={{ backgroundColor: '#1c1c1e', borderColor: colors.secondary }}>
-                 <div className="absolute inset-2 rounded-full bg-gradient-to-br from-blue-500/40 to-black" />
+                 <div className="absolute inset-2 rounded-full bg-linear-to-br from-blue-500/40 to-black" />
               </div>
               <div className="absolute -top-2 left-4 w-8 h-2 bg-red-600 rounded-sm" />
               <div className="absolute inset-0 rounded-lg" style={{ backgroundColor: colors.secondary, transform: 'translateZ(-12px)' }} />

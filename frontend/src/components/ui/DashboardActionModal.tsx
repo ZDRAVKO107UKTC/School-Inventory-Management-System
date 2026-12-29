@@ -30,9 +30,9 @@ export const DashboardActionModal: React.FC<DashboardActionModalProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/40 backdrop-blur-md p-4" onClick={onCancel}>
+    <div className="fixed inset-0 z-120 flex items-center justify-center bg-black/40 backdrop-blur-md p-4" onClick={onCancel}>
       <div
-        className="w-full max-w-[460px] rounded-[18px] border border-[#2f5fbf]/45 bg-gradient-to-br from-[#171a23]/98 via-[#1b1f2c]/97 to-[#141721]/98 text-[#e8edf8] shadow-[0_20px_65px_-35px_rgba(45,105,255,0.7)] p-5 sm:p-6"
+        className="w-full max-w-[460px] rounded-[18px] border border-[#2f5fbf]/45 bg-linear-to-br from-[#171a23]/98 via-[#1b1f2c]/97 to-[#141721]/98 text-[#e8edf8] shadow-[0_20px_65px_-35px_rgba(45,105,255,0.7)] p-5 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4">
@@ -45,7 +45,7 @@ export const DashboardActionModal: React.FC<DashboardActionModalProps> = ({
             value={input.value}
             onChange={(e) => input.onChange(e.target.value)}
             placeholder={input.placeholder}
-            className="w-full h-11 rounded-xl px-3.5 bg-[#101520]/90 border border-[#3f4e70] text-[17px] text-[#f4f7ff] placeholder:text-[#7f8eb2] focus:outline-none focus:ring-2 focus:ring-[#2f79ff]/45"
+            className="w-full h-11 rounded-xl px-3.5 bg-[#101520]/90 border border-[#3f4e70] text-[17px] text-[#f4f7ff] placeholder:text-[#7f8eb2] focus:outline-hidden focus:ring-2 focus:ring-[#2f79ff]/45"
             autoFocus
           />
         )}

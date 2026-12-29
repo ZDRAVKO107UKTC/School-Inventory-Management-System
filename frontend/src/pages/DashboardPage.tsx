@@ -1270,7 +1270,7 @@ const DashboardPage: React.FC = () => {
                     <select
                       value={newEquipment.condition}
                       onChange={e => setNewEquipment(p => ({ ...p, condition: e.target.value as any }))}
-                      className="w-full h-12 px-4 rounded-[10px] bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] text-[10px] font-black uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
+                      className="w-full h-12 px-4 rounded-[10px] bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] text-[10px] font-black uppercase tracking-wider focus:outline-hidden focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
                     >
                       <option value="new">Brand New</option>
                       <option value="good">Good Condition</option>
@@ -1285,7 +1285,7 @@ const DashboardPage: React.FC = () => {
                     <select
                       value={newEquipment.room_id || ''}
                       onChange={e => setNewEquipment(p => ({ ...p, room_id: e.target.value ? parseInt(e.target.value) : null }))}
-                      className="w-full h-12 px-4 rounded-[10px] bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-900/30 text-[#0066cc] text-[10px] font-black uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
+                      className="w-full h-12 px-4 rounded-[10px] bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-900/30 text-[#0066cc] text-[10px] font-black uppercase tracking-wider focus:outline-hidden focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
                     >
                       <option value="">Unassigned (No Room)</option>
                       {roomLocationOptions.map((room) => (
@@ -1358,7 +1358,7 @@ const DashboardPage: React.FC = () => {
                       </div>
                       <div className="flex gap-2">
                         <Button variant="secondary" className="flex-1 py-3" onClick={() => setShowRegisterPreview(false)}>Edit</Button>
-                        <Button className="flex-[2] py-3 bg-[#0066cc]" onClick={async () => {
+                        <Button className="flex-2 py-3 bg-[#0066cc]" onClick={async () => {
                           if (!token) return;
                           const res = await createEquipmentAsAdmin(token, {
                             ...newEquipment,
@@ -1378,7 +1378,7 @@ const DashboardPage: React.FC = () => {
                     </div>
                   ) : (
                     <Button 
-                      className="w-full text-[9px] font-black py-4 uppercase tracking-widest bg-gradient-to-r from-[#0066cc] to-[#004e9c] hover:shadow-xl hover:shadow-blue-500/20 active:scale-[0.98] transition-all" 
+                      className="w-full text-[9px] font-black py-4 uppercase tracking-widest bg-linear-to-r from-[#0066cc] to-[#004e9c] hover:shadow-xl hover:shadow-blue-500/20 active:scale-[0.98] transition-all" 
                       onClick={() => {
                         if (!newEquipment.name) return showError('Name is required');
                         setShowRegisterPreview(true);
@@ -1403,7 +1403,7 @@ const DashboardPage: React.FC = () => {
                     <option value="teacher">Teacher</option>
                     <option value="admin">Admin</option>
                   </select>
-                  <Button className="w-full text-[9px] font-black py-4 uppercase tracking-widest bg-gradient-to-r from-[#0066cc] to-[#004e9c] hover:shadow-xl hover:shadow-blue-500/20 active:scale-[0.98] transition-all" onClick={handleAddUser}>Create User Account</Button>
+                  <Button className="w-full text-[9px] font-black py-4 uppercase tracking-widest bg-linear-to-r from-[#0066cc] to-[#004e9c] hover:shadow-xl hover:shadow-blue-500/20 active:scale-[0.98] transition-all" onClick={handleAddUser}>Create User Account</Button>
                 </div>
               </section>
             )}
@@ -1627,7 +1627,7 @@ const DashboardPage: React.FC = () => {
       <div className="flex flex-col gap-2 border-t border-[#f5f5f7] pt-4 dark:border-[#303030] sm:pt-6">
         <button
           onClick={() => setIsScannerOpen(true)}
-          className="w-full h-12 flex items-center gap-3 px-4 rounded-2xl bg-gradient-to-br from-[#1d1d1f] to-[#3a3a3c] dark:from-[#0066cc] dark:to-[#004e9c] text-white hover:shadow-xl hover:shadow-blue-500/10 transition-all font-bold text-[11px] uppercase tracking-wide active:scale-95"
+          className="w-full h-12 flex items-center gap-3 px-4 rounded-2xl bg-linear-to-br from-[#1d1d1f] to-[#3a3a3c] dark:from-[#0066cc] dark:to-[#004e9c] text-white hover:shadow-xl hover:shadow-blue-500/10 transition-all font-bold text-[11px] uppercase tracking-wide active:scale-95"
         >
           <div className="p-1.5 bg-white/10 rounded-lg">
             <ScanLine size={16} />
@@ -1661,7 +1661,7 @@ const DashboardPage: React.FC = () => {
         <InteractiveBackground theme={theme} />
 
         <div
-          className={`relative z-10 flex min-h-[100dvh] w-full flex-col px-4 pb-4 pt-4 transition-all duration-500 ease-in-out sm:px-8 sm:pt-8 lg:h-screen ${isSidebarCollapsed ? 'lg:pr-[88px]' : 'lg:pr-[344px] xl:pr-[444px]'
+          className={`relative z-10 flex min-h-dvh w-full flex-col px-4 pb-4 pt-4 transition-all duration-500 ease-in-out sm:px-8 sm:pt-8 lg:h-screen ${isSidebarCollapsed ? 'lg:pr-[88px]' : 'lg:pr-[344px] xl:pr-[444px]'
             }`}
         >
           <div className="flex flex-col gap-6 sm:gap-8 mb-8 sm:mb-12 shrink-0 relative z-50 w-full">
@@ -1696,7 +1696,7 @@ const DashboardPage: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Search gear..."
-                  className="w-full pl-10 pr-4 h-10 rounded-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border-transparent focus:bg-white dark:focus:bg-[#161617] text-xs transition-all focus:ring-2 focus:ring-[#0066cc]/20 outline-none"
+                  className="w-full pl-10 pr-4 h-10 rounded-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border-transparent focus:bg-white dark:focus:bg-[#161617] text-xs transition-all focus:ring-2 focus:ring-[#0066cc]/20 outline-hidden"
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
                 />
@@ -1776,7 +1776,7 @@ const DashboardPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex-1 min-h-[350px] bg-white/50 dark:bg-black/20 rounded-[40px] border border-[#d2d2d7] dark:border-[#303030] overflow-hidden backdrop-blur-sm relative mb-4">
+                  <div className="flex-1 min-h-[350px] bg-white/50 dark:bg-black/20 rounded-[40px] border border-[#d2d2d7] dark:border-[#303030] overflow-hidden backdrop-blur-xs relative mb-4">
                     {floors.length === 0 ? (
                       <div className="w-full h-full flex items-center justify-center flex-col gap-3">
                         <AlertCircle size={40} className="text-[#86868b] opacity-40" />
@@ -1815,7 +1815,7 @@ const DashboardPage: React.FC = () => {
         >
           <button
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            className="hidden lg:flex absolute -left-3 top-12 z-[60] items-center justify-center w-6 h-6 bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] rounded-full shadow-md hover:scale-110 transition-transform"
+            className="hidden lg:flex absolute -left-3 top-12 z-60 items-center justify-center w-6 h-6 bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] rounded-full shadow-md hover:scale-110 transition-transform"
           >
             <ChevronDown size={14} className={`text-[#86868b] transition-transform duration-500 ${isSidebarCollapsed ? 'rotate-90' : '-rotate-90'}`} />
           </button>
@@ -1854,7 +1854,7 @@ const DashboardPage: React.FC = () => {
 
         <AnimatePresence>
           {selectedItem && (
-            <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-8 lg:p-20">
+            <div className="fixed inset-0 z-100 flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-8 lg:p-20">
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeSelectedItem} className="fixed inset-0 bg-black/80 backdrop-blur-xl" />
               <motion.div layoutId={`card-${selectedItem.id}`} initial={{ scale: 0.9, opacity: 0, y: 40 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0, y: 40 }} className="relative w-full max-w-5xl bg-white dark:bg-[#1d1d1f] sm:rounded-[32px] rounded-t-[32px] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-[#d2d2d7] dark:border-[#303030] max-h-[95vh] sm:max-h-[90vh]">
                 <button onClick={closeSelectedItem} className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><X size={24} /></button>
@@ -1966,7 +1966,7 @@ const DashboardPage: React.FC = () => {
                              Cancel
                            </Button>
                            <Button
-                             className="flex-[2] py-4 bg-gradient-to-r from-[#0066cc] to-[#004e9c] text-white hover:shadow-lg hover:shadow-blue-500/20 active:scale-[0.98] transition-all"
+                             className="flex-2 py-4 bg-linear-to-r from-[#0066cc] to-[#004e9c] text-white hover:shadow-lg hover:shadow-blue-500/20 active:scale-[0.98] transition-all"
                              isLoading={isSubmittingClaim}
                              onClick={async () => {
                                if (!selectedItem) return;
@@ -1983,7 +1983,7 @@ const DashboardPage: React.FC = () => {
                       </div>
                     ) : (
                       <Button
-                        className="mt-auto w-full py-8 rounded-[25px] text-xs font-black uppercase tracking-[0.2em] bg-gradient-to-br from-[#1d1d1f] to-[#3a3a3c] dark:from-[#0066cc] dark:to-[#004e9c] text-white hover:shadow-2xl hover:shadow-blue-500/10 active:scale-[0.98] transition-all"
+                        className="mt-auto w-full py-8 rounded-[25px] text-xs font-black uppercase tracking-[0.2em] bg-linear-to-br from-[#1d1d1f] to-[#3a3a3c] dark:from-[#0066cc] dark:to-[#004e9c] text-white hover:shadow-2xl hover:shadow-blue-500/10 active:scale-[0.98] transition-all"
                         isLoading={isSubmittingClaim}
                         onClick={() => setShowClaimPreview(true)}
                         disabled={
@@ -2047,7 +2047,7 @@ const DashboardPage: React.FC = () => {
 
       {/* QR Code Viewer Modal */}
       {isQRModalOpen && selectedItem && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-md p-4" onClick={() => setIsQRModalOpen(false)}>
+        <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/60 backdrop-blur-md p-4" onClick={() => setIsQRModalOpen(false)}>
            <motion.div 
              initial={{ scale: 0.9, opacity: 0 }}
              animate={{ scale: 1, opacity: 1 }}
@@ -2069,7 +2069,7 @@ const DashboardPage: React.FC = () => {
       )}
 
       {editEquipmentModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setEditEquipmentModal(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" onClick={() => setEditEquipmentModal(null)}>
           <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
@@ -2088,7 +2088,7 @@ const DashboardPage: React.FC = () => {
                 <select
                   value={editEquipmentModal.condition}
                   onChange={e => setEditEquipmentModal({ ...editEquipmentModal, condition: e.target.value as any })}
-                  className="w-full rounded-[10px] border-2 border-slate-300 dark:border-slate-600 px-3 py-3 bg-white dark:bg-slate-800 text-sm focus:outline-none"
+                  className="w-full rounded-[10px] border-2 border-slate-300 dark:border-slate-600 px-3 py-3 bg-white dark:bg-slate-800 text-sm focus:outline-hidden"
                 >
                   <option value="new">New</option><option value="good">Good</option><option value="fair">Fair</option><option value="damaged">Damaged</option>
                 </select>
@@ -2142,7 +2142,7 @@ const DashboardPage: React.FC = () => {
                 <select
                   value={editEquipmentModal.room_id || ''}
                   onChange={e => setEditEquipmentModal({ ...editEquipmentModal, room_id: e.target.value ? parseInt(e.target.value) : null })}
-                  className="w-full h-12 px-4 rounded-[10px] bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-900/30 text-[#0066cc] text-[10px] font-black uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
+                  className="w-full h-12 px-4 rounded-[10px] bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-900/30 text-[#0066cc] text-[10px] font-black uppercase tracking-wider focus:outline-hidden focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer"
                 >
                   <option value="">Unassigned (No Room)</option>
                   {roomLocationOptions.map((room) => (
@@ -2160,7 +2160,7 @@ const DashboardPage: React.FC = () => {
       )}
 
       {historyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setHistoryModal(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" onClick={() => setHistoryModal(null)}>
           <div className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-3">
@@ -2214,7 +2214,7 @@ const DashboardPage: React.FC = () => {
       )}
 
       {editUserModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setEditUserModal(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" onClick={() => setEditUserModal(null)}>
           <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-black uppercase tracking-widest text-[#1d1d1f] dark:text-white">Edit User Account</h3>
@@ -2229,7 +2229,7 @@ const DashboardPage: React.FC = () => {
                   value={editUserModal.role}
                   onChange={e => setEditUserModal({ ...editUserModal, role: e.target.value as any })}
                   disabled={editUserModal.id === user?.id}
-                  className="w-full h-12 px-4 rounded-[10px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full h-12 px-4 rounded-[10px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 transition-all font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="student">Student</option>
                   <option value="teacher">Teacher</option>
@@ -2249,7 +2249,7 @@ const DashboardPage: React.FC = () => {
       )}
 
       {editFloorModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setEditFloorModal(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" onClick={() => setEditFloorModal(null)}>
           <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6" onClick={e => e.stopPropagation()}>
             <h3 className="font-black uppercase tracking-widest mb-5">Edit Floor Name</h3>
             <Input label="Floor Name" value={editFloorModal.name} onChange={e => setEditFloorModal({ ...editFloorModal, name: e.target.value })} />
@@ -2264,7 +2264,7 @@ const DashboardPage: React.FC = () => {
       {isCreateFloorModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-md p-4" onClick={() => setIsCreateFloorModalOpen(false)}>
           <div
-            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-gradient-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-linear-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
             onClick={e => e.stopPropagation()}
           >
             <div className="mb-4">
@@ -2281,14 +2281,14 @@ const DashboardPage: React.FC = () => {
 
             <div className="flex gap-3 pt-5 mt-5 border-t border-[#5f79bc]/35">
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide !text-[#1d1d1f] dark:!text-[#e9eefc]"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide! text-[#1d1d1f]! dark:text-[#e9eefc]!"
                 variant="secondary"
                 onClick={() => setIsCreateFloorModalOpen(false)}
               >
                 Cancel
               </Button>
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide !bg-[#0066cc] hover:!bg-[#0b73e8] !text-white"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide! bg-[#0066cc]! hover:bg-[#0b73e8]! text-white!"
                 onClick={handleCreateFloorSubmit}
               >
                 Create Floor
@@ -2301,7 +2301,7 @@ const DashboardPage: React.FC = () => {
       {isDeleteFloorModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-md p-4" onClick={() => { setIsDeleteFloorModalOpen(false); setFloorToDeleteId(null); }}>
           <div
-            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-gradient-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-linear-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
             onClick={e => e.stopPropagation()}
           >
             <div className="mb-4">
@@ -2311,14 +2311,14 @@ const DashboardPage: React.FC = () => {
 
             <div className="flex gap-3 pt-5 mt-5 border-t border-[#5f79bc]/35">
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide !text-[#1d1d1f] dark:!text-[#e9eefc]"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide! text-[#1d1d1f]! dark:text-[#e9eefc]!"
                 variant="secondary"
                 onClick={() => { setIsDeleteFloorModalOpen(false); setFloorToDeleteId(null); }}
               >
                 Cancel
               </Button>
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide!"
                 variant="destructive"
                 onClick={handleDeleteFloorSubmit}
               >
@@ -2332,7 +2332,7 @@ const DashboardPage: React.FC = () => {
       {isResetHistoryModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent backdrop-blur-md p-4" onClick={() => setIsResetHistoryModalOpen(false)}>
           <div
-            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-gradient-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
+            className="w-full max-w-md rounded-3xl border border-[#8fb0ff]/45 dark:border-[#3a5aa8]/55 bg-linear-to-br from-[#f8fbff]/98 via-[#eef4ff]/96 to-[#e7f0ff]/94 dark:from-[#08142e]/98 dark:via-[#0a1a3d]/96 dark:to-[#0d2458]/94 shadow-[0_24px_70px_-28px_rgba(11,39,96,0.85)] p-6 sm:p-7"
             onClick={e => e.stopPropagation()}
           >
             <div className="mb-4">
@@ -2342,14 +2342,14 @@ const DashboardPage: React.FC = () => {
 
             <div className="flex gap-3 pt-5 mt-5 border-t border-[#5f79bc]/35">
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide !text-[#1d1d1f] dark:!text-[#e9eefc]"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide! text-[#1d1d1f]! dark:text-[#e9eefc]!"
                 variant="secondary"
                 onClick={() => setIsResetHistoryModalOpen(false)}
               >
                 Cancel
               </Button>
               <Button
-                className="flex-1 h-12 !rounded-xl !font-black !tracking-wide"
+                className="flex-1 h-12 rounded-xl! font-black! tracking-wide!"
                 variant="destructive"
                 onClick={handleResetHistorySubmit}
               >
@@ -2361,7 +2361,7 @@ const DashboardPage: React.FC = () => {
       )}
 
       {editRoomModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setEditRoomModal(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4" onClick={() => setEditRoomModal(null)}>
           <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-6" onClick={e => e.stopPropagation()}>
             <h3 className="font-black uppercase tracking-widest mb-5">Edit Zone Name</h3>
             <Input label="Zone Name" value={editRoomModal.name} onChange={e => setEditRoomModal({ ...editRoomModal, name: e.target.value })} />
@@ -2417,8 +2417,8 @@ const DashboardPage: React.FC = () => {
 
 
       {userRoomModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md p-4" onClick={() => setUserRoomModal(null)}>
-          <div className="w-full max-w-lg rounded-[2rem] border border-[#d2d2d7] dark:border-[#303030] bg-[#f5f5f7] dark:bg-[#1d1d1f] shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 backdrop-blur-md p-4" onClick={() => setUserRoomModal(null)}>
+          <div className="w-full max-w-lg rounded-4xl border border-[#d2d2d7] dark:border-[#303030] bg-[#f5f5f7] dark:bg-[#1d1d1f] shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="p-8 space-y-8">
               <div className="flex items-center justify-between">
                 <div>
@@ -2494,7 +2494,7 @@ const DashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <Button className="w-full py-6 !rounded-[1.5rem] bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] !font-black !uppercase !tracking-[0.2em]" onClick={() => setUserRoomModal(null)}>Finish Setup</Button>
+              <Button className="w-full py-6 rounded-[1.5rem]! bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] font-black! uppercase! tracking-[0.2em]!" onClick={() => setUserRoomModal(null)}>Finish Setup</Button>
             </div>
           </div>
         </div>
@@ -2572,7 +2572,7 @@ const RequestCard: React.FC<{
             onChange={e => setReturnNotes(e.target.value)}
             placeholder="Notes (optional)..."
             rows={2}
-            className="w-full text-[10px] rounded-xl bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] px-3 py-1.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#0066cc]"
+            className="w-full text-[10px] rounded-xl bg-white dark:bg-[#2c2c2e] border border-[#d2d2d7] dark:border-[#303030] px-3 py-1.5 resize-none focus:outline-hidden focus:ring-1 focus:ring-[#0066cc]"
           />
           <div className="flex gap-2">
             <button onClick={() => setShowReturnPicker(false)} className="flex-1 py-2 text-[9px] font-black uppercase text-[#86868b] border border-[#d2d2d7] dark:border-[#303030] rounded-xl">Cancel</button>

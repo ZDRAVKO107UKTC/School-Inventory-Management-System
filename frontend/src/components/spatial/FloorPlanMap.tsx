@@ -252,7 +252,7 @@ export const FloorPlanMap: React.FC<FloorPlanMapProps> = ({
 
   const renderRooms = useMemo(() => {
     return rooms.map(room => {
-      let pts = '';
+      let pts: string;
       try {
         const parsed = room.path_data ? JSON.parse(room.path_data) : [];
         pts = parsed.map((p: any) => `${p.x},${p.y}`).join(' ');
@@ -295,7 +295,7 @@ export const FloorPlanMap: React.FC<FloorPlanMapProps> = ({
   }, [rooms, selectedRoomId, mode]);
 
   return (
-    <div className="relative w-full h-full min-h-[400px] bg-[#f8fbff] dark:bg-[#0f172a] rounded-[2rem] border border-[#d2d2d7] dark:border-[#1e293b] overflow-hidden shadow-2xl">
+    <div className="relative w-full h-full min-h-[400px] bg-[#f8fbff] dark:bg-[#0f172a] rounded-4xl border border-[#d2d2d7] dark:border-[#1e293b] overflow-hidden shadow-2xl">
       {uiError && (
         <div className="absolute top-6 right-6 z-30 max-w-[360px] px-4 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-[10px] font-black uppercase tracking-wider">
           {uiError}
@@ -474,7 +474,7 @@ export const FloorPlanMap: React.FC<FloorPlanMapProps> = ({
 
       <div className="absolute bottom-6 right-6 px-4 py-2 bg-slate-900/5 dark:bg-white/5 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-3">
         <div className={`w-2 h-2 rounded-full animate-pulse ${mode === 'draw' ? 'bg-emerald-500' : 'bg-slate-400'}`} />
-        <span className="text-[10px] font-black uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">
+        <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
           {mode === 'draw' ? 'Vector Engine: Live' : 'Precision Selector: Active'}
         </span>
       </div>
@@ -485,7 +485,7 @@ export const FloorPlanMap: React.FC<FloorPlanMapProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-40 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+            className="absolute inset-0 z-40 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
@@ -504,7 +504,7 @@ export const FloorPlanMap: React.FC<FloorPlanMapProps> = ({
                     handleCreateRoomSubmit();
                   }
                 }}
-                className="w-full h-11 rounded-xl border border-[#d2d2d7] dark:border-[#334155] bg-white dark:bg-[#111827] px-3 text-[12px] font-bold outline-none focus:ring-2 focus:ring-[#0066cc]/40"
+                className="w-full h-11 rounded-xl border border-[#d2d2d7] dark:border-[#334155] bg-white dark:bg-[#111827] px-3 text-[12px] font-bold outline-hidden focus:ring-2 focus:ring-[#0066cc]/40"
                 placeholder="Room name"
                 autoFocus
               />

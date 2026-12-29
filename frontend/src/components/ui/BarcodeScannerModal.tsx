@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Quagga from 'quagga';
+import Quagga from '@ericblade/quagga2';
 import { X, Camera, RefreshCw, AlertCircle } from 'lucide-react';
 import { Button } from './Button';
 
@@ -25,7 +25,6 @@ export const BarcodeScannerModal: React.FC<Props> = ({ isOpen, onClose, onDetect
     Quagga.init(
       {
         inputStream: {
-          name: 'Live',
           type: 'LiveStream',
           target: scannerRef.current,
           constraints: {
@@ -66,7 +65,7 @@ export const BarcodeScannerModal: React.FC<Props> = ({ isOpen, onClose, onDetect
       }
     );
 
-    const handleDetected = (data: { codeResult?: { code?: string } }) => {
+    const handleDetected = (data: { codeResult?: { code?: string | null } }) => {
       const code = data?.codeResult?.code?.trim();
       if (code && !hasDetectedRef.current) {
         hasDetectedRef.current = true;
@@ -87,7 +86,7 @@ export const BarcodeScannerModal: React.FC<Props> = ({ isOpen, onClose, onDetect
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-all animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-all animate-fadeIn">
       <div className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
         {/* Header */}
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -113,7 +112,7 @@ export const BarcodeScannerModal: React.FC<Props> = ({ isOpen, onClose, onDetect
           <div ref={scannerRef} className="w-full h-full [&>video]:absolute [&>video]:inset-0 [&>video]:w-full [&>video]:h-full [&>video]:object-cover [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:w-full [&>canvas]:h-full" />
           
           {/* Overlay Graphics */}
-          <div className="absolute inset-0 border-[40px] border-black/30 pointer-events-none flex items-center justify-center">
+          <div className="absolute inset-0 border-40 border-black/30 pointer-events-none flex items-center justify-center">
              <div className="w-64 h-32 border-2 border-indigo-500/80 rounded-lg relative overflow-hidden">
                 <div className="absolute inset-0 bg-indigo-500/10 animate-pulse" />
                 <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-scanLine" />

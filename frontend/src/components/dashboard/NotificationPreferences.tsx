@@ -30,7 +30,7 @@ const Toggle: React.FC<{
     role="switch"
     aria-checked={checked}
     onClick={() => onChange(!checked)}
-    className={`relative w-11 h-6 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#0066cc]/50 shrink-0 ${
+    className={`relative w-11 h-6 rounded-full transition-colors duration-200 focus:outline-hidden focus:ring-2 focus:ring-[#0066cc]/50 shrink-0 ${
       checked ? 'bg-[#0066cc]' : 'bg-[#d2d2d7] dark:bg-[#3a3a3c]'
     }`}
   >

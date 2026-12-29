@@ -30,7 +30,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
 
     const baseInputStyles =
-      'w-full px-4 py-3 rounded-[10px] font-medium border-2 transition-all duration-300 ease-out focus:outline-none placeholder-slate-400 dark:placeholder-slate-500';
+      'w-full px-4 py-3 rounded-[10px] font-medium border-2 transition-all duration-300 ease-out focus:outline-hidden placeholder-slate-400 dark:placeholder-slate-500';
 
     const borderStyles = error
       ? 'border-red-500 focus:border-red-600'

@@ -24,7 +24,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-semibold rounded-[10px] transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-lime-300 dark:focus-visible:ring-purple-500 disabled:opacity-60 disabled:cursor-not-allowed';
+      'inline-flex items-center justify-center font-semibold rounded-[10px] transition-all duration-300 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-lime-300 dark:focus-visible:ring-purple-500 disabled:opacity-60 disabled:cursor-not-allowed';
 
     const variants = {
       primary:
