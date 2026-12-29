@@ -53,7 +53,7 @@ export const ExplosionEffect: React.FC<Props> = ({ isExploding, onComplete, chil
       {isExploding && particles.map((p) => (
         <motion.div
           key={`particle-${p.id}`}
-          className="absolute inset-0 m-auto w-4 h-4 rounded-full z-[100] pointer-events-none mix-blend-overlay"
+          className="absolute inset-0 m-auto w-4 h-4 rounded-full z-100 pointer-events-none mix-blend-overlay"
           initial={{ x: 0, y: 0, scale: 0, opacity: 1, rotate: 0 }}
           animate={{ x: p.x, y: p.y, scale: p.scale, opacity: [1, 0.8, 0], rotate: p.rotation }}
           transition={{ duration: 0.6 + Math.random() * 0.4, ease: "easeOut" }}

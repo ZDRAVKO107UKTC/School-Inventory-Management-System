@@ -3,7 +3,7 @@ require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 
 const express = require('express');
 const { createProxyMiddleware } = require('http-proxy-middleware');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';

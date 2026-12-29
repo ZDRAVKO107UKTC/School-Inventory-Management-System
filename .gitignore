@@ -4,6 +4,8 @@ frontend/node_modules/
 backend/node_modules/
 
 # Environment variables
+.env
+**/.env
 
 *.env.local
 *.env.development.local
@@ -48,3 +50,6 @@ frontend/.vite_cache*/
 
 # Config files with secrets
 backend/config/config.json
+
+# Local cookie jars
+cookies.txt

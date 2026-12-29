@@ -73,7 +73,7 @@ export const GlobalDocuments: React.FC<Props> = ({ token, isAdmin }) => {
             onClick={() => setIsUploadModalOpen(true)}
             title="Upload document"
             aria-label="Upload document"
-            className="group h-11 w-11 min-w-[44px] rounded-[14px] border border-[#d2d2d7]/75 dark:border-[#3a3a3c]/85 bg-white/35 dark:bg-white/[0.06] backdrop-blur-md text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-white/55 dark:hover:bg-white/[0.11] hover:border-[#0066cc]/50 dark:hover:border-[#7aa8ff]/45 hover:text-[#0066cc] dark:hover:text-[#9fc0ff] shadow-[0_6px_18px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_22px_rgba(0,0,0,0.35)] active:scale-95 transition-all flex items-center justify-center"
+            className="group h-11 w-11 min-w-[44px] rounded-[14px] border border-[#d2d2d7]/75 dark:border-[#3a3a3c]/85 bg-white/35 dark:bg-white/[0.06] backdrop-blur-md text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-white/55 dark:hover:bg-white/11 hover:border-[#0066cc]/50 dark:hover:border-[#7aa8ff]/45 hover:text-[#0066cc] dark:hover:text-[#9fc0ff] shadow-[0_6px_18px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_22px_rgba(0,0,0,0.35)] active:scale-95 transition-all flex items-center justify-center"
           >
             <FilePlus size={17} className="shrink-0 transition-transform group-hover:scale-110" />
           </Button>
@@ -88,7 +88,7 @@ export const GlobalDocuments: React.FC<Props> = ({ token, isAdmin }) => {
             placeholder="Search documents..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#1c1c1e] border border-[#d2d2d7] dark:border-[#303030] rounded-xl text-xs text-[#1d1d1f] dark:text-[#f5f5f7] placeholder:text-[#86868b] focus:ring-2 focus:ring-[#0066cc]/20 outline-none transition-all"
+            className="w-full pl-9 pr-4 py-2 bg-white dark:bg-[#1c1c1e] border border-[#d2d2d7] dark:border-[#303030] rounded-xl text-xs text-[#1d1d1f] dark:text-[#f5f5f7] placeholder:text-[#86868b] focus:ring-2 focus:ring-[#0066cc]/20 outline-hidden transition-all"
           />
         </div>
         
@@ -126,7 +126,7 @@ export const GlobalDocuments: React.FC<Props> = ({ token, isAdmin }) => {
                   url={resolveDocUrl(doc.url)} 
                   format={doc.format}
                   isThumbnail 
-                  className="w-16 h-16 rounded-2xl flex-shrink-0 shadow-sm bg-white dark:bg-[#2c2c2e]" 
+                  className="w-16 h-16 rounded-2xl shrink-0 shadow-sm bg-white dark:bg-[#2c2c2e]" 
                 />
                 
                 <div className="flex-1 min-w-0">
@@ -178,13 +178,13 @@ export const GlobalDocuments: React.FC<Props> = ({ token, isAdmin }) => {
       {/* Upload Modal */}
       <AnimatePresence>
         {isUploadModalOpen && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-110 flex items-center justify-center p-4">
             <motion.div 
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }} 
               onClick={() => setIsUploadModalOpen(false)} 
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm" 
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs" 
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0, y: 20 }} 

@@ -26,12 +26,12 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         flex items-center justify-center
         w-10 h-10 rounded-full
         bg-white/30 dark:bg-slate-900/30
-        backdrop-blur-sm
+        backdrop-blur-xs
         border border-white/20 dark:border-slate-700/30
         hover:bg-white/50 dark:hover:bg-slate-800/50
         transition-all duration-300 ease-out
         hover:scale-105 active:scale-95
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 dark:focus-visible:ring-purple-500
+        focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-lime-300 dark:focus-visible:ring-purple-500
         ${className}
       `}
     >

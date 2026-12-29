@@ -97,7 +97,7 @@ const createUser = async (req, res) => {
             username,
             email,
             password_hash: hashedPassword,
-            role: normalizedRole
+            role
         });
 
         const { password_hash: _, ...userWithoutPassword } = newUser.toJSON();
